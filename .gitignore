@@ -1,0 +1,11 @@
+# Secretos reales — nunca versionar
+secrets/*.yml
+!secrets/secrets.example.yml
+
+# Local
+.env
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/

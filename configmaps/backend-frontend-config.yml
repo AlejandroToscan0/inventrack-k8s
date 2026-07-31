@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventrack-backend-config
+  namespace: inventrack-prod
+  labels:
+    app: inventrack-backend
+data:
+  PORT: "4000"
+  DB_HOST: "mysql"
+  DB_PORT: "3306"
+  DB_NAME: "inventrack"
+  DB_USER: "inventrack"
+  NODE_ENV: "production"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventrack-frontend-config
+  namespace: inventrack-prod
+  labels:
+    app: inventrack-frontend
+data:
+  # Las variables VITE_* ya se incorporaron en el build de la imagen.
+  # Este ConfigMap documenta la URL esperada en runtime vía Ingress.
+  VITE_API_URL: "/api"
+  APP_DOMAIN: "conjunta3p.espe.edu.ec"
